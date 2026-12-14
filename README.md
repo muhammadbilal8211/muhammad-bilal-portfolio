@@ -9,7 +9,7 @@ A dark, responsive full-stack portfolio starter inspired by the supplied visual 
 
 ## 2. Folder structure
 ```text
-syed-faiq-portfolio/
+
 ├── client/
 │   ├── public/
 │   └── src/
