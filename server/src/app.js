@@ -17,10 +17,17 @@ app.use(express.urlencoded({extended:true,limit:'1mb'}))
 app.use(cookieParser())
 if(process.env.NODE_ENV!=='production')app.use(morgan('dev'))
 app.get('/api/health',(req,res)=>res.json({success:true,message:'Portfolio API is healthy'}))
+
 app.use('/api/contact',contactRoutes)
 app.use('/api/auth',authRoutes)
 app.use('/api',publicRoutes)
 app.use('/api/admin',adminRoutes)
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Bilal Portfolio API is running 🚀'
+  });
+});
 app.use(notFound)
 app.use(errorHandler)
 module.exports=app
